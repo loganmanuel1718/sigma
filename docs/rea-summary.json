@@ -1,0 +1,364 @@
+{
+  "description": "Selected fields from REA static analysis, plus SHA-256 digests of the input files. This is not a complete evidence bundle.",
+  "evidence_id": "ev_1800d48a56891bb3363194ba03b5490d8ab8ce1103a19e5cc476b024144e273d",
+  "operation": "analyze_javascript_application",
+  "provider": {
+    "id": "rea-javascript-application",
+    "name": "REA JavaScript application analyzer",
+    "version": "1"
+  },
+  "input_sha256": "1445a569f6a4a21773fc795da0be74a975c15ca70f0292c27d9b9686b821cff1",
+  "files": [
+    {
+      "name": "desktop_shell.js",
+      "sha256": "ee8d7fcddc51a82e6532dbef3a17025fed2efe1f1f4c5905c01d7701e34a7b61"
+    },
+    {
+      "name": "main.js",
+      "sha256": "83a6aa1135eeb92072c934961775fa626b7d11c61ed0c3cffe4a4d404e028057"
+    },
+    {
+      "name": "package.json",
+      "sha256": "5542924b64704993e47245fee422da04b0af88dd9543092ed341f06228a591bd"
+    },
+    {
+      "name": "shell.html",
+      "sha256": "6fe6f107c55cc3f1f227cdf3b996a2467f9a85a46d06c4ca7fafc2854c90d1cb"
+    },
+    {
+      "name": "shell_app_binding_renderer.js",
+      "sha256": "e05a0004d13ec4db3b23546a0bbf78d7f95177643b42788fbf4ec754a83edca8"
+    },
+    {
+      "name": "web_app_binding_renderer.js",
+      "sha256": "8f76e7dbc4f7d201b256194a7ed447acaecc3c690ab95b0fa0ce3e744b71fe7e"
+    }
+  ],
+  "graph_id": "jag_4eefac9793fe20b0add46425805604150e9948cfbeb12494ddeb311836d9e74c",
+  "coverage": "partial",
+  "statistics": {
+    "relevant_files": 6,
+    "nested_asar_containers": 0,
+    "text_bytes_read": 2199312,
+    "invalid_utf8_files": 0,
+    "parsed_javascript_files": 3,
+    "skipped_javascript_files": 1,
+    "visited_ast_nodes": 402748,
+    "findings": 637,
+    "modules": 0,
+    "parse_failures": 0
+  },
+  "summary": {
+    "browser_windows": 4,
+    "explicit_web_preferences": 10,
+    "preload_entrypoints": 2,
+    "context_bridge_apis": 1,
+    "exposed_api_members": 55,
+    "ipc": {
+      "operations": 35,
+      "literal_channels": 10,
+      "dynamic_channel_operations": 22,
+      "renderer_transmissions": 11,
+      "renderer_listeners": 3,
+      "main_handlers": 21,
+      "paired_renderer_transmissions": 3,
+      "ambiguous_renderer_transmissions": 0,
+      "unpaired_literal_renderer_transmissions": 1
+    },
+    "sender_validation_observations": 1,
+    "utility_processes": 1,
+    "resolved_utility_entrypoints": 0,
+    "native_addon_bindings": 0,
+    "resolved_native_addon_bindings": 0
+  },
+  "nodes": [
+    {
+      "id": "jag_node_47f816f4b9734d053d22d27603154643e6a27d325a00ac2393d53e47a97952c9",
+      "role": "javascript-asset",
+      "label": "web_app_binding_renderer.js"
+    },
+    {
+      "id": "jag_node_b70a899acca0dee75450e81c809d155b9fcf24a02c031bbcf7070655370bd690",
+      "role": "electron-preload",
+      "label": "web_app_binding_renderer.js"
+    },
+    {
+      "id": "jag_node_cb1b2dc5861e237f040f0a5cb8c01b79809121c4cd46d147781b9504b3690961",
+      "role": "ipc-channel",
+      "label": "web:writeFiles"
+    }
+  ],
+  "limitations": [
+    "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+    "Dynamic IPC channel expressions remain unresolved and are never paired by textual similarity.",
+    "Electron API identity follows proven lexical module aliases and structurally verified module-namespace interop. Other reassignments, dynamic selections, and visibly overwritten namespace members are unresolved; missing findings do not establish absence. Arbitrary call side effects and runtime registration are not evaluated.",
+    "Electron relationships are derived from inert syntax; runtime registration, reachability, defaults, and enforcement remain unproven.",
+    "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+    "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+    "Sender, frame, URL, and origin checks are observations only; REA does not claim that they enforce a complete authorization policy.",
+    "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+    "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+    "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+    "desktop_shell.js: Resource constraint during analyze_javascript_application: Owned JavaScript worker exhausted its heap while analyzing desktop_shell.js during static"
+  ],
+  "relations": [
+    {
+      "edge_id": "jag_edge_2599b237ddd0599a75274b3487e6935cc7806a37cb6112c5a591b75d9cd651b6",
+      "source_node_id": "jag_node_47f816f4b9734d053d22d27603154643e6a27d325a00ac2393d53e47a97952c9",
+      "target_node_id": "jag_node_920d6ba5941da0b1e3c592127e52abfec77706980ad812af5f86fa865eb82f75",
+      "relation": "sends",
+      "confidence": "high",
+      "location": {
+        "kind": "source-range",
+        "source": "web_app_binding_renderer.js",
+        "start": {
+          "line": 23,
+          "column": 1582
+        },
+        "end": {
+          "line": 23,
+          "column": 1625
+        }
+      }
+    },
+    {
+      "edge_id": "jag_edge_2d0a5aab7868aa6a3d072b9a522015e3059cc777b6bd1d57ea23c340be5cc810",
+      "source_node_id": "jag_node_47f816f4b9734d053d22d27603154643e6a27d325a00ac2393d53e47a97952c9",
+      "target_node_id": "jag_node_44d104a996586868a73f03f4b87eeb1beb84971cbfa812398803b06fec04bfa8",
+      "relation": "sends",
+      "confidence": "high",
+      "location": {
+        "kind": "source-range",
+        "source": "web_app_binding_renderer.js",
+        "start": {
+          "line": 23,
+          "column": 1203
+        },
+        "end": {
+          "line": 23,
+          "column": 1240
+        }
+      }
+    },
+    {
+      "edge_id": "jag_edge_3a4b01c4ba1f4b5b12e69b7eebd6ca93e46eb108ff6c3d055c499b8f0ab516f4",
+      "source_node_id": "jag_node_47f816f4b9734d053d22d27603154643e6a27d325a00ac2393d53e47a97952c9",
+      "target_node_id": "jag_node_f8224786f5d4d4bc1793d2d4287d0da2647936579121058ddc56c8ee248e61b5",
+      "relation": "contains",
+      "confidence": "exact",
+      "location": {
+        "kind": "source-range",
+        "source": "web_app_binding_renderer.js",
+        "start": {
+          "line": 23,
+          "column": 886
+        },
+        "end": {
+          "line": 23,
+          "column": 887
+        }
+      }
+    },
+    {
+      "edge_id": "jag_edge_3e89951fce2b594396ba0f964331e0a49c960e2bdd389f5ec679dd40bc4fe637",
+      "source_node_id": "jag_node_47f816f4b9734d053d22d27603154643e6a27d325a00ac2393d53e47a97952c9",
+      "target_node_id": "jag_node_91d5c428e493f1c81f653a37ecfe46cb45e56e8bda4039aca0a736fa8221b5d2",
+      "relation": "contains",
+      "confidence": "exact",
+      "location": {
+        "kind": "source-range",
+        "source": "web_app_binding_renderer.js",
+        "start": {
+          "line": 1,
+          "column": 0
+        },
+        "end": {
+          "line": 26,
+          "column": 0
+        }
+      }
+    },
+    {
+      "edge_id": "jag_edge_3fe7fb5227dce324536e54141cf721e1f98ba242177c84f1757b9ccaa97966f1",
+      "source_node_id": "jag_node_8e91a835ed48a861e4f6ad08c5cc8aa23451f90d1b24049fd01a7ea6d46c75d5",
+      "target_node_id": "jag_node_47f816f4b9734d053d22d27603154643e6a27d325a00ac2393d53e47a97952c9",
+      "relation": "contains",
+      "confidence": "exact",
+      "location": {
+        "kind": "artifact-path",
+        "path": "web_app_binding_renderer.js"
+      }
+    },
+    {
+      "edge_id": "jag_edge_41b9607469ad18ad6b0b0e2c9cc26be0a4fd902220324ca7843c1cf4b5bfb85b",
+      "source_node_id": "jag_node_47f816f4b9734d053d22d27603154643e6a27d325a00ac2393d53e47a97952c9",
+      "target_node_id": "jag_node_cb1b2dc5861e237f040f0a5cb8c01b79809121c4cd46d147781b9504b3690961",
+      "relation": "invokes",
+      "confidence": "high",
+      "location": {
+        "kind": "source-range",
+        "source": "web_app_binding_renderer.js",
+        "start": {
+          "line": 23,
+          "column": 738
+        },
+        "end": {
+          "line": 23,
+          "column": 778
+        }
+      }
+    },
+    {
+      "edge_id": "jag_edge_a5f8ed9a174782e85799e38e4a03dbbd1107fd0e25fd438f6f5d8727882c1b36",
+      "source_node_id": "jag_node_47f816f4b9734d053d22d27603154643e6a27d325a00ac2393d53e47a97952c9",
+      "target_node_id": "jag_node_0c8fbfe8498aa98368a7e4d4ce14d5b65bbc95523546016bec2a2aa0cf4c864a",
+      "relation": "sends",
+      "confidence": "high",
+      "location": {
+        "kind": "source-range",
+        "source": "web_app_binding_renderer.js",
+        "start": {
+          "line": 23,
+          "column": 1049
+        },
+        "end": {
+          "line": 23,
+          "column": 1098
+        }
+      }
+    },
+    {
+      "edge_id": "jag_edge_b27a641377287dc17a2502bddc0384267ddf883e88f578c1cae72f64832014e6",
+      "source_node_id": "jag_node_47f816f4b9734d053d22d27603154643e6a27d325a00ac2393d53e47a97952c9",
+      "target_node_id": "jag_node_f2e84e7bf963abdd288064a7c0e11571ebd1abb020ee7aadd44ba657d1e9af4f",
+      "relation": "sends",
+      "confidence": "high",
+      "location": {
+        "kind": "source-range",
+        "source": "web_app_binding_renderer.js",
+        "start": {
+          "line": 23,
+          "column": 1134
+        },
+        "end": {
+          "line": 23,
+          "column": 1167
+        }
+      }
+    },
+    {
+      "edge_id": "jag_edge_c06452f2cf0dcc6c2744dc770db3771e003c6f1b6763963c08ab035e7b6e9a98",
+      "source_node_id": "jag_node_3445391991985193dafbddf1d601d9da1e767ba59e40b767659e5e2cc4d3ae1d",
+      "target_node_id": "jag_node_b70a899acca0dee75450e81c809d155b9fcf24a02c031bbcf7070655370bd690",
+      "relation": "loads",
+      "confidence": "high",
+      "location": {
+        "kind": "source-range",
+        "source": "main.js",
+        "start": {
+          "line": 363,
+          "column": 65624
+        },
+        "end": {
+          "line": 363,
+          "column": 65680
+        }
+      }
+    },
+    {
+      "edge_id": "jag_edge_c9369f67f3f880efaece9feaf0fa83f0c572c1a171032a907b8af70ba962a0b1",
+      "source_node_id": "jag_node_b70a899acca0dee75450e81c809d155b9fcf24a02c031bbcf7070655370bd690",
+      "target_node_id": "jag_node_47f816f4b9734d053d22d27603154643e6a27d325a00ac2393d53e47a97952c9",
+      "relation": "maps_to",
+      "confidence": "high",
+      "location": {
+        "kind": "source-range",
+        "source": "main.js",
+        "start": {
+          "line": 363,
+          "column": 65624
+        },
+        "end": {
+          "line": 363,
+          "column": 65680
+        }
+      }
+    },
+    {
+      "edge_id": "jag_edge_d3206136def6ebcf4ae213eda8745c15816907c3bc7c955bcc5d7317a323dfea",
+      "source_node_id": "jag_node_47f816f4b9734d053d22d27603154643e6a27d325a00ac2393d53e47a97952c9",
+      "target_node_id": "jag_node_184ac618c8e79d43d52fd0b5c974ebf8969517fafa93d16df66ea96a48bb0717",
+      "relation": "sends",
+      "confidence": "high",
+      "location": {
+        "kind": "source-range",
+        "source": "web_app_binding_renderer.js",
+        "start": {
+          "line": 23,
+          "column": 1535
+        },
+        "end": {
+          "line": 23,
+          "column": 1576
+        }
+      }
+    },
+    {
+      "edge_id": "jag_edge_d6c9a3e08f3ee44947242409fcda509d1bbbab018cf06946450e492f870ffb19",
+      "source_node_id": "jag_node_47f816f4b9734d053d22d27603154643e6a27d325a00ac2393d53e47a97952c9",
+      "target_node_id": "jag_node_41fbb2923e07dbbdc1b61b09e80092db04a1dbfbc55e474e90f9e7de5403f2ee",
+      "relation": "contains",
+      "confidence": "exact",
+      "location": {
+        "kind": "source-range",
+        "source": "web_app_binding_renderer.js",
+        "start": {
+          "line": 23,
+          "column": 931
+        },
+        "end": {
+          "line": 23,
+          "column": 1099
+        }
+      }
+    },
+    {
+      "edge_id": "jag_edge_e68a286a474000569d7077a63077bf5346aaadc7b715dbea0911709046d18c77",
+      "source_node_id": "jag_node_47f816f4b9734d053d22d27603154643e6a27d325a00ac2393d53e47a97952c9",
+      "target_node_id": "jag_node_582a7a2d002e65357bb669b797a3147ec2d8502fa08da0a1628d590c25ef1400",
+      "relation": "sends",
+      "confidence": "high",
+      "location": {
+        "kind": "source-range",
+        "source": "web_app_binding_renderer.js",
+        "start": {
+          "line": 23,
+          "column": 1582
+        },
+        "end": {
+          "line": 23,
+          "column": 1625
+        }
+      }
+    },
+    {
+      "edge_id": "jag_edge_f673687faa948696909a07c8a9d42709a913ddd3ff18461ec32b795266b4f32c",
+      "source_node_id": "jag_node_47f816f4b9734d053d22d27603154643e6a27d325a00ac2393d53e47a97952c9",
+      "target_node_id": "jag_node_9da91735d112a0f4177f2b5525dee60e8581923eb5b6935d2891f220ae1f9941",
+      "relation": "invokes",
+      "confidence": "high",
+      "location": {
+        "kind": "source-range",
+        "source": "web_app_binding_renderer.js",
+        "start": {
+          "line": 23,
+          "column": 1280
+        },
+        "end": {
+          "line": 23,
+          "column": 1315
+        }
+      }
+    }
+  ]
+}

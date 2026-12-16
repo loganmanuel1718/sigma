@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.serena/
+playwright-report/
+test-results/
+.DS_Store
+*.local
+.build/
+release/
+*.xcuserstate
+xcuserdata/
+*.p12
+*.p8
+*.key
+*.mobileprovision
+.env
+.env.*

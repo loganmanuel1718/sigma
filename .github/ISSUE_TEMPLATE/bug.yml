@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible problem with the editor or Mac app.
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Include your Sigma version, operating system, processor and browser or Mac app.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: If possible, start with the sample project or a blank document. Please remove private data.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
