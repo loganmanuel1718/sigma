@@ -12,7 +12,9 @@ codesign --verify --strict --verbose=2 "$app"
 slices=$(xcrun lipo -archs "$app/Contents/MacOS/Sigma")
 [[ " $slices " == *" arm64 "* && " $slices " == *" x86_64 "* ]] || { echo "Missing Mach-O architecture in $slices" >&2; exit 1; }
 [[ $(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist") == "$version" ]]
-if codesign -dv "$app" 2>&1 | grep -qi 'Signature=adhoc'; then
+# Read the full report. With pipefail, an early grep exit can make codesign fail with SIGPIPE.
+signature=$(codesign -dv "$app" 2>&1)
+if [[ "$signature" == *"Signature=adhoc"* ]]; then
   label="$label-preview"
   echo "Packaging a local, ad hoc signed preview."
 elif [[ -z "${SIGMA_SIGN_IDENTITY:-}" ]]; then
