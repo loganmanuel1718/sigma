@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — Unreleased
+## 0.1.0 — 2026-12-16
 
 - Added a macOS document app for Apple silicon and Intel. Each project can open in its own window with native menus, Open Recent, Save As and image export panels.
 - Added a shared SVG editor for the Mac app, the web and a standalone HTML file. It supports nested frames, vector paths and handles, text, images, alignment guides, components and row or column layout.
